@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>管理员登录</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="admin-page">
+    <main class="login-shell">
+      <form class="login-card" id="loginForm">
+        <a class="brand" href="/">
+          <span class="brand-mark">A</span>
+          <span>软件下载中心</span>
+        </a>
+        <div>
+          <p class="eyebrow">Admin</p>
+          <h1>管理员登录</h1>
+          <p class="form-hint">默认账号是 <code>admin</code>，默认密码是 <code>admin123</code>。正式部署前请改环境变量。</p>
+        </div>
+        <label>
+          用户名
+          <input name="username" autocomplete="username" required>
+        </label>
+        <label>
+          密码
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="primary-button" type="submit">登录</button>
+        <p class="form-error" id="loginError" role="alert"></p>
+      </form>
+    </main>
+    <script src="/admin-login.js"></script>
+  </body>
+</html>

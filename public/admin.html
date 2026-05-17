@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>发布后台</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="admin-page">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">A</span>
+        <span>发布后台</span>
+      </a>
+      <nav class="nav" aria-label="后台导航">
+        <a href="/">前台</a>
+        <button class="text-button" id="logoutButton" type="button">退出</button>
+      </nav>
+    </header>
+
+    <main class="admin-shell">
+      <section class="admin-toolbar">
+        <div>
+          <p class="eyebrow">Manage Releases</p>
+          <h1>App 与版本管理</h1>
+        </div>
+        <button class="primary-button" id="newAppButton" type="button">新增 App</button>
+      </section>
+
+      <section class="admin-layout">
+        <aside class="app-list" id="adminAppList"></aside>
+        <section class="editor-panel" id="editorPanel">
+          <p class="empty">请选择一个 App，或创建新的 App。</p>
+        </section>
+      </section>
+    </main>
+
+    <template id="editorTemplate">
+      <div class="editor-grid">
+        <form class="form-panel" id="appForm">
+          <div class="form-title-row">
+            <h2>App 信息</h2>
+            <button class="danger-button" id="deleteAppButton" type="button">删除 App</button>
+          </div>
+          <label>App 名称 <input name="name" required></label>
+          <label>App ID <input name="id" required data-create-only></label>
+          <label>平台 <input name="platform" placeholder="windows-x64"></label>
+          <label>主页链接 <input name="homepage" placeholder="https://example.com"></label>
+          <label>介绍 <textarea name="description" rows="4"></textarea></label>
+          <button class="primary-button" type="submit">保存 App</button>
+        </form>
+
+        <form class="form-panel" id="versionForm">
+          <h2>添加或覆盖版本</h2>
+          <label>版本号 <input name="version" placeholder="1.0.1" required></label>
+          <label>构建号 <input name="build" type="number" min="0" step="1" value="1"></label>
+          <label>发布日期 <input name="releaseDate" type="date"></label>
+          <label>最低支持版本 <input name="minimumSupportedVersion" placeholder="1.0.0"></label>
+          <label class="checkbox-row"><input name="forceUpdate" type="checkbox"> 强制更新</label>
+          <label>下载链接 <input name="downloadUrl" placeholder="https://github.com/.../app.exe" required></label>
+          <label>源下载链接 <input name="sourceUrl" placeholder="https://github.com/.../app.exe"></label>
+          <label>说明链接 <input name="notesUrl" placeholder="https://github.com/.../release-notes.txt"></label>
+          <label>SHA-256 <input name="sha256" placeholder="可选，但建议填写"></label>
+          <label>文件大小 Bytes <input name="sizeBytes" type="number" min="0" step="1" value="0"></label>
+          <label>更新说明 <textarea name="changelog" rows="5" placeholder="每行一条"></textarea></label>
+          <button class="secondary-button" type="submit">保存版本</button>
+        </form>
+      </div>
+
+      <section class="versions-panel">
+        <h2>版本列表</h2>
+        <div id="versionList"></div>
+      </section>
+    </template>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

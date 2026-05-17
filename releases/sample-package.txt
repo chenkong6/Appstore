@@ -1,0 +1,3 @@
+This is a placeholder release package.
+
+Replace `your-app-1.0.0-windows-x64.zip` with your real installer when you publish.

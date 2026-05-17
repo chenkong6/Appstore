@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>软件下载中心</title>
+    <meta name="description" content="软件下载、版本发布和自动更新检查。">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">A</span>
+        <span>软件下载中心</span>
+      </a>
+      <nav class="nav" aria-label="主要导航">
+        <a href="#apps">应用</a>
+        <a href="#updates">自动更新</a>
+        <a href="/admin/login.html">管理员</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Release Center</p>
+          <h1>发布你的软件</h1>
+          <p class="intro">这里可以展示每个 App 的最新版本，也能给已安装客户端提供自动更新接口。安装包可以放在本站，也可以直接使用 GitHub Release 的下载链接。</p>
+          <div class="actions">
+            <a class="primary-button" href="#apps">查看应用</a>
+            <a class="secondary-button" href="/api/apps">应用 JSON</a>
+          </div>
+        </div>
+        <div class="release-panel">
+          <span class="panel-label">Latest API</span>
+          <h2>自动更新接口</h2>
+          <p class="panel-copy">客户端请求对应 App 的 latest 接口，比较本地版本和服务器版本，再按返回的下载链接更新。</p>
+          <pre class="mini-code">GET /api/apps/{appId}/latest</pre>
+        </div>
+      </section>
+
+      <section class="content-band" id="apps">
+        <div class="section-heading">
+          <p class="eyebrow">Apps</p>
+          <h2>可下载应用</h2>
+        </div>
+        <div class="app-grid" id="appGrid"></div>
+      </section>
+
+      <section class="content-band muted" id="updates">
+        <div class="section-heading">
+          <p class="eyebrow">Client Update Flow</p>
+          <h2>已安装 App 的更新流程</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <span>1</span>
+            <h3>请求 latest 接口</h3>
+            <p>例如 <code>/api/apps/your-app/latest</code>，服务器会返回最新版本、下载链接、校验值和更新说明。</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>比较版本</h3>
+            <p>客户端比较本地版本与接口里的 <code>version</code> 或 <code>build</code>。服务器版本更高时提示更新。</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>下载并安装</h3>
+            <p>下载 GitHub 或本站链接后，建议用 <code>sha256</code> 校验文件，再执行安装或替换。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 软件下载中心</span>
+      <a href="/admin/login.html">进入后台</a>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

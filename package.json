@@ -1,0 +1,12 @@
+{
+  "name": "software-release-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight software download and update website.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "appName": "Your App",
+  "version": "1.0.0",
+  "build": 1,
+  "platform": "windows-x64",
+  "releaseDate": "2026-05-17",
+  "minimumSupportedVersion": "1.0.0",
+  "forceUpdate": false,
+  "downloadPath": "/releases/your-app-1.0.0-windows-x64.zip",
+  "notesPath": "/releases/notes-1.0.0.txt",
+  "sha256": "46B2B385C6EBB070EB8406F751E8D299C63D8E20997C83A5B1A44B9E56ED0F3B",
+  "sizeBytes": 239,
+  "changelog": [
+    "Initial public release.",
+    "Added automatic update metadata for installed clients."
+  ]
+}

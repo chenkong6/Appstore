@@ -1,0 +1,4 @@
+Your App 1.0.0
+
+- Initial public release.
+- Added automatic update metadata for installed clients.

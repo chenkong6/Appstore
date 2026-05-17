@@ -1,0 +1,37 @@
+{
+  "apps": [
+    {
+      "id": "your-app",
+      "name": "Your App",
+      "description": "A desktop app published from this release site.",
+      "platform": "windows-x64",
+      "homepage": "",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "build": 1,
+          "releaseDate": "2026-05-17",
+          "minimumSupportedVersion": "1.0.0",
+          "forceUpdate": false,
+          "downloadUrl": "/releases/your-app-1.0.0-windows-x64.zip",
+          "sourceUrl": "https://github.com/your-name/your-app/releases/download/v1.0.0/your-app-1.0.0-windows-x64.zip",
+          "notesUrl": "/releases/notes-1.0.0.txt",
+          "sha256": "46B2B385C6EBB070EB8406F751E8D299C63D8E20997C83A5B1A44B9E56ED0F3B",
+          "sizeBytes": 239,
+          "changelog": [
+            "Initial public release.",
+            "Added automatic update metadata for installed clients."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "123",
+      "name": "123",
+      "description": "",
+      "platform": "windows-x64",
+      "homepage": "",
+      "versions": []
+    }
+  ]
+}
